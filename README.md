@@ -35,6 +35,27 @@ See wiki [link](https://github.com/VODAN-Development/FAIR-Data-Point/wiki)
 
 See [https://fairdp.colo.ba.be](https://fairdp.colo.ba.be)
 See [https://fdp.tangaza.ac.ke](https://fdp.tangaza.ac.ke)
+
+
+---
+
+## FDP Metadata Rules & Audit Specification
+
+**Contributor:** Mostafa Rezvanifar  
+**Current Phase:** Phase 1 — Metadata Rules Extraction & Audit Baseline (`v0.2.0`)
+
+### Completed (Included in This Update)
+1. **Extract all metadata rules (all 4 FDP layers):** Extracted all 60 official metadata fields across `fdp` (17), `catalog` (11), `dataset` (15), and `distribution` (17) from the main FDP instruction page, plus 5 undefined platform fields documented separately.
+2. **Structure them in a single `rules.json`, with versioning:** Published `rules.json` (`v0.2.0`) categorizing each field (`pattern`, `fixed_value`, `leave_empty`, `free_text`, `automatic`, `date`), cross-referencing audit IDs (`F-01` to `F-65`), and documenting proposed `description` constraints (`proposed_constraints`, pending review).
+3. **`FDP_vs_Manual_Audit.xlsx`:** Baseline row-by-row audit table (`F-01` to `F-65`) comparing live FDP metadata against the instruction manual and recording remediation proposals.
+
+### Planned Next Updates
+3. Design read-only GET endpoints 
+4. Build the Python web server
+5. Add security and constraints 
+6. Deploy on a free provider 
+7. Validate the API against the real FDP pages from the audit
+8. Write the documentation and final report
 ## Contributing & issue reporting
 
 For reuse see the [license](https://github.com/VODAN-Development/FAIR-Data-Point/blob/main/LICENSE).
