@@ -1,0 +1,888 @@
+{
+  "version": "0.2.0",
+  "status": "draft - manual rules (step 2) + proposed description constraints (source: my_proposal, pending approval)",
+  "source": "Configuring the metadata of FDP (instruction manual) - https://docs.superhuman.com/d/Setup-FAIR-Data-Space-Application-Ecosystem-Ubuntu_d8P_41_sX2J/Configuring-the-metadata-of-your-FDP_surQjiXr#FAIR-Data-Point-Top-Level-Entry-Point_tu-nP8Fg/r13",
+  "rule_types": {
+    "automatic": "filled by the system, must not be edited by the user",
+    "leave_empty": "must stay empty",
+    "fixed_value": "must equal 'value' (if 'condition' is given, only when the condition holds)",
+    "pattern": "must match the regular expression in 'pattern'",
+    "date": "a date; manual gives no format",
+    "free_text": "free text, no machine-checkable constraint in the manual",
+    "undefined": "shown by the platform but not defined in the manual"
+  },
+  "layers": {
+    "fdp": {
+      "layer_no": 1,
+      "title": "FAIR Data Point = Top-Level/Entry Point",
+      "description": "Controlled by one organization/group/person",
+      "fields": {
+        "metadata_modified": {
+          "label": "Metadata modified",
+          "rule_type": "date",
+          "instruction": "Lasted edited on date",
+          "source": "manual",
+          "notes": "'Lasted' is a typo in the manual (last edited).",
+          "audit_refs": [
+            "F-01"
+          ],
+          "id": "fdp.metadata_modified"
+        },
+        "metadata_issued": {
+          "label": "Metadata issued",
+          "rule_type": "automatic",
+          "instruction": "Date created (automatic)",
+          "source": "manual",
+          "audit_refs": [
+            "F-02"
+          ],
+          "id": "fdp.metadata_issued"
+        },
+        "metadata_identifier": {
+          "label": "Metadata identifier",
+          "rule_type": "automatic",
+          "instruction": "Automated - don't touch",
+          "source": "manual",
+          "audit_refs": [
+            "F-03"
+          ],
+          "id": "fdp.metadata_identifier"
+        },
+        "ui_language": {
+          "label": "UI Language",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-04"
+          ],
+          "id": "fdp.ui_language"
+        },
+        "end_date": {
+          "label": "End date",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-05"
+          ],
+          "id": "fdp.end_date"
+        },
+        "start_date": {
+          "label": "Start date",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-06"
+          ],
+          "id": "fdp.start_date"
+        },
+        "common_data_model": {
+          "label": "Common data model",
+          "rule_type": "fixed_value",
+          "instruction": "Link to the Community CDM https://bioportal.bioontology.org/ontologies/HDS",
+          "source": "manual",
+          "value": "https://bioportal.bioontology.org/ontologies/HDS",
+          "audit_refs": [
+            "F-07"
+          ],
+          "id": "fdp.common_data_model"
+        },
+        "contact_point": {
+          "label": "Contact point",
+          "rule_type": "pattern",
+          "instruction": "Email address of administrator of the FDP. Include mailto: to make this interactive/clickable, e.g. mailto:mailme@example.com",
+          "source": "manual",
+          "pattern": "^mailto:[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "example_valid": "mailto:mailme@example.com",
+          "example_invalid": "mailme@example.com",
+          "audit_refs": [
+            "F-08"
+          ],
+          "id": "fdp.contact_point"
+        },
+        "has_policy": {
+          "label": "Has policy",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-09"
+          ],
+          "id": "fdp.has_policy"
+        },
+        "rights": {
+          "label": "Rights",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-10"
+          ],
+          "id": "fdp.rights"
+        },
+        "license": {
+          "label": "License",
+          "rule_type": "fixed_value",
+          "instruction": "Leave as is (https://opensource.org/license/MIT)",
+          "source": "manual",
+          "value": "https://opensource.org/license/MIT",
+          "audit_refs": [
+            "F-11"
+          ],
+          "id": "fdp.license"
+        },
+        "language": {
+          "label": "Language",
+          "rule_type": "pattern",
+          "instruction": "The language used for the descriptions in the FDP. English: http://id.loc.gov/vocabulary/iso639-1/en. Other languages: find the proper URI on https://id.loc.gov/vocabulary/iso639-1.html",
+          "source": "manual",
+          "pattern": "^http://id\\.loc\\.gov/vocabulary/iso639-1/[a-z]{2}$",
+          "example_valid": "http://id.loc.gov/vocabulary/iso639-1/en",
+          "example_invalid": "https://id.loc.gov/vocabulary/iso639-1/en.html",
+          "notes": "Manual example uses http:// and no .html suffix; audit F-12 saw .../en.html on EEPA (marked PASS in audit, would FAIL here). Needs review.",
+          "audit_refs": [
+            "F-12"
+          ],
+          "id": "fdp.language"
+        },
+        "version": {
+          "label": "Version",
+          "rule_type": "pattern",
+          "instruction": "Version of this FDP page. Format = A.B starting with 1.0. Minor change: B+1 (1.2 -> 1.3). Major change: A+1 and B=0 (1.3 -> 2.0)",
+          "source": "manual",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+          "example_valid": "1.1",
+          "example_invalid": "1",
+          "audit_refs": [
+            "F-13"
+          ],
+          "id": "fdp.version"
+        },
+        "publisher": {
+          "label": "Publisher",
+          "rule_type": "free_text",
+          "instruction": "Name (or URI) of the person or organization that is responsible for the FDP",
+          "source": "manual",
+          "notes": "Name or URI both allowed by manual.",
+          "audit_refs": [
+            "F-14"
+          ],
+          "id": "fdp.publisher"
+        },
+        "description": {
+          "label": "Description",
+          "rule_type": "free_text",
+          "instruction": "Extensive description of the entire FDP as a whole",
+          "source": "manual",
+          "audit_refs": [
+            "F-15"
+          ],
+          "id": "fdp.description",
+          "proposed_constraints": {
+            "source": "my_proposal",
+            "status": "proposed",
+            "needs_approval_from": "Rens",
+            "min_chars": 250,
+            "max_chars": 500,
+            "first_sentence_max_chars": 150,
+            "language_tag": "en",
+            "checks": [
+              "min_chars",
+              "max_chars",
+              "first_sentence_max_chars",
+              "language_tag"
+            ],
+            "rationale": {
+              "length": "Below 250 chars the text is barely more than a title; above 500 it becomes a wall of text (about 6 lines on the page).",
+              "first_sentence": "Platform cards cut descriptions at about 180 characters with '...', so the first sentence must be a self-contained summary under 150 characters.",
+              "no_new_field": "Keeps the manual's single Description field instead of adding dct:abstract."
+            },
+            "recommended_structure": [
+              "Sentence 1: who publishes metadata for which domain, region and time span",
+              "Sentence 2: access level (restricted/public) and why",
+              "Sentence 3: who to contact for data queries"
+            ],
+            "structure_note": "Recommended wording guide, not machine-checked (sentence counting is unreliable).",
+            "observed_example": {
+              "where": "EEPA FDP root page",
+              "chars": 452,
+              "first_sentence_chars": 199
+            }
+          }
+        },
+        "title": {
+          "label": "Title",
+          "rule_type": "pattern",
+          "instruction": "Name of the organization + FAIR Data Point. E.g. EEPA FAIR Data Point or Tangaza University FAIR Data Point",
+          "source": "manual",
+          "pattern": "^.+ FAIR Data Point$",
+          "example_valid": "EEPA FAIR Data Point",
+          "example_invalid": "Aksum University FDP",
+          "audit_refs": [
+            "F-16"
+          ],
+          "id": "fdp.title"
+        },
+        "endpoint_description": {
+          "label": "Endpoint description",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-17"
+          ],
+          "id": "fdp.endpoint_description"
+        }
+      }
+    },
+    "catalog": {
+      "layer_no": 2,
+      "title": "Catalog Level = Application Level",
+      "description": "Each catalog is an application (containing heterogeneous data)",
+      "fields": {
+        "home_page": {
+          "label": "Home page",
+          "rule_type": "pattern",
+          "instruction": "URL to the GitHub repository of the application code",
+          "source": "manual",
+          "pattern": "^https://github\\.com/[^/\\s]+/[^/\\s]+/?$",
+          "example_valid": "https://github.com/org/app",
+          "example_invalid": "",
+          "audit_refs": [
+            "F-18"
+          ],
+          "id": "catalog.home_page"
+        },
+        "common_data_model": {
+          "label": "Common data model",
+          "rule_type": "pattern",
+          "instruction": "Link to the application CDM on GitHub or BioPortal. If this doesn't exist yet, make it same as Home Page.",
+          "source": "manual",
+          "pattern": "^https://(github\\.com|bioportal\\.bioontology\\.org)/\\S+$",
+          "audit_refs": [
+            "F-19"
+          ],
+          "id": "catalog.common_data_model"
+        },
+        "contact_point": {
+          "label": "Contact point",
+          "rule_type": "pattern",
+          "instruction": "Email address of administrator of this instance of the application. Include mailto: to make this interactive/clickable, e.g. mailto:mailme@example.com",
+          "source": "manual",
+          "pattern": "^mailto:[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "example_valid": "mailto:mailme@example.com",
+          "example_invalid": "mailme@example.com",
+          "audit_refs": [
+            "F-20"
+          ],
+          "id": "catalog.contact_point"
+        },
+        "has_policy": {
+          "label": "Has policy",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-21"
+          ],
+          "id": "catalog.has_policy"
+        },
+        "rights": {
+          "label": "Rights",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-22"
+          ],
+          "id": "catalog.rights"
+        },
+        "license": {
+          "label": "License",
+          "rule_type": "fixed_value",
+          "instruction": "Leave as is (https://opensource.org/license/MIT)",
+          "source": "manual",
+          "value": "https://opensource.org/license/MIT",
+          "audit_refs": [
+            "F-23"
+          ],
+          "id": "catalog.license"
+        },
+        "language": {
+          "label": "Language",
+          "rule_type": "pattern",
+          "instruction": "The language used for the descriptions in the FDP. English: http://id.loc.gov/vocabulary/iso639-1/en. Other languages: find the proper URI on https://id.loc.gov/vocabulary/iso639-1.html",
+          "source": "manual",
+          "pattern": "^http://id\\.loc\\.gov/vocabulary/iso639-1/[a-z]{2}$",
+          "example_valid": "http://id.loc.gov/vocabulary/iso639-1/en",
+          "example_invalid": "https://id.loc.gov/vocabulary/iso639-1/en.html",
+          "notes": "Manual example uses http:// and no .html suffix; audit F-12 saw .../en.html on EEPA (marked PASS in audit, would FAIL here). Needs review.",
+          "audit_refs": [
+            "F-24"
+          ],
+          "id": "catalog.language"
+        },
+        "version": {
+          "label": "Version",
+          "rule_type": "pattern",
+          "instruction": "Version of this FDP page. Format = A.B starting with 1.0. Minor change: B+1 (1.2 -> 1.3). Major change: A+1 and B=0 (1.3 -> 2.0)",
+          "source": "manual",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+          "example_valid": "1.1",
+          "example_invalid": "1",
+          "audit_refs": [
+            "F-25"
+          ],
+          "id": "catalog.version"
+        },
+        "publisher": {
+          "label": "Publisher",
+          "rule_type": "free_text",
+          "instruction": "Name (or URI) of the person or organization that is responsible for this part of the FDP.",
+          "source": "manual",
+          "notes": "Name or URI both allowed by manual.",
+          "audit_refs": [
+            "F-26"
+          ],
+          "id": "catalog.publisher"
+        },
+        "description": {
+          "label": "Description",
+          "rule_type": "free_text",
+          "instruction": "Extensive description of the application and how it is being deployed/used in this context.",
+          "source": "manual",
+          "audit_refs": [
+            "F-27"
+          ],
+          "id": "catalog.description",
+          "proposed_constraints": {
+            "source": "my_proposal",
+            "status": "proposed",
+            "needs_approval_from": "Rens",
+            "min_chars": 250,
+            "max_chars": 500,
+            "first_sentence_max_chars": 150,
+            "language_tag": "en",
+            "checks": [
+              "min_chars",
+              "max_chars",
+              "first_sentence_max_chars",
+              "language_tag"
+            ],
+            "rationale": {
+              "length": "Below 250 chars the text is barely more than a title; above 500 it becomes a wall of text (about 6 lines on the page).",
+              "first_sentence": "Platform cards cut descriptions at about 180 characters with '...', so the first sentence must be a self-contained summary under 150 characters.",
+              "no_new_field": "Keeps the manual's single Description field instead of adding dct:abstract."
+            },
+            "recommended_structure": [
+              "Sentence 1: what the catalog contains (data type, topic, project/application)",
+              "Sentence 2: geographic and time scope",
+              "Sentence 3: who to contact"
+            ],
+            "structure_note": "Recommended wording guide, not machine-checked (sentence counting is unreliable).",
+            "observed_example": {
+              "where": "EEPA catalog HTR",
+              "chars": 674,
+              "first_sentence_chars": 144
+            }
+          }
+        },
+        "title": {
+          "label": "Title",
+          "rule_type": "free_text",
+          "instruction": "Name of the application - this is standardized, look at the examples and make sure it is the same.",
+          "source": "manual",
+          "notes": "No formal naming pattern in manual; audit F-28 found personal names used as application name.",
+          "audit_refs": [
+            "F-28"
+          ],
+          "id": "catalog.title"
+        }
+      },
+      "undefined_fields": {
+        "theme_taxonomy": {
+          "label": "Theme taxonomy",
+          "rule_type": "undefined",
+          "instruction": "Not defined in manual",
+          "audit_refs": [
+            "F-29"
+          ]
+        },
+        "conforms_to": {
+          "label": "Conforms to",
+          "rule_type": "undefined",
+          "instruction": "Not defined in manual",
+          "audit_refs": [
+            "F-30"
+          ]
+        },
+        "hyperlinks": {
+          "label": "Hyperlinks",
+          "rule_type": "undefined",
+          "instruction": "Not defined in manual",
+          "audit_refs": [
+            "F-31"
+          ]
+        },
+        "rdf_metadata_for_machines": {
+          "label": "RDF metadata for machines",
+          "rule_type": "undefined",
+          "instruction": "Not defined in manual",
+          "audit_refs": [
+            "F-32"
+          ]
+        }
+      }
+    },
+    "dataset": {
+      "layer_no": 3,
+      "title": "Dataset Level = User Level",
+      "description": "Each user (person/organization) using the application. All data in a dataset is homogeneous",
+      "fields": {
+        "landing_page": {
+          "label": "Landing Page",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-33"
+          ],
+          "id": "dataset.landing_page"
+        },
+        "keyword": {
+          "label": "Keyword",
+          "rule_type": "free_text",
+          "instruction": "Fill in one or more keywords as words that represent the type of data collected by this user in this application.",
+          "source": "manual",
+          "min_items": 1,
+          "audit_refs": [
+            "F-34"
+          ],
+          "id": "dataset.keyword"
+        },
+        "theme": {
+          "label": "Theme",
+          "rule_type": "pattern",
+          "instruction": "Fill in the URIs of themes related to the data collected by this user in this application. Look at the examples on EEPA or Tangaza FDPs for inspiration.",
+          "source": "manual",
+          "pattern": "^https?://\\S+$",
+          "min_items": 1,
+          "audit_refs": [
+            "F-35"
+          ],
+          "id": "dataset.theme"
+        },
+        "modified": {
+          "label": "Modified",
+          "rule_type": "date",
+          "instruction": "Lasted edited on date",
+          "source": "manual",
+          "audit_refs": [
+            "F-36"
+          ],
+          "id": "dataset.modified"
+        },
+        "issued": {
+          "label": "Issued",
+          "rule_type": "automatic",
+          "instruction": "Date created (automatic)",
+          "source": "manual",
+          "audit_refs": [
+            "F-37"
+          ],
+          "id": "dataset.issued"
+        },
+        "common_data_model": {
+          "label": "Common data model",
+          "rule_type": "pattern",
+          "instruction": "Link to the application CDM on GitHub or BioPortal. If this doesn't exist yet, make it the application code on GH.",
+          "source": "manual",
+          "pattern": "^https://(github\\.com|bioportal\\.bioontology\\.org)/\\S+$",
+          "audit_refs": [
+            "F-38"
+          ],
+          "id": "dataset.common_data_model"
+        },
+        "contact_point": {
+          "label": "Contact point",
+          "rule_type": "pattern",
+          "instruction": "Email address of person responsible for the data. Include mailto: to make this interactive/clickable, e.g. mailto:mailme@example.com",
+          "source": "manual",
+          "pattern": "^mailto:[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "example_valid": "mailto:mailme@example.com",
+          "example_invalid": "mailme@example.com",
+          "audit_refs": [
+            "F-39"
+          ],
+          "id": "dataset.contact_point"
+        },
+        "has_policy": {
+          "label": "Has policy",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-40"
+          ],
+          "id": "dataset.has_policy"
+        },
+        "rights": {
+          "label": "Rights",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-41"
+          ],
+          "id": "dataset.rights"
+        },
+        "license": {
+          "label": "License",
+          "rule_type": "fixed_value",
+          "instruction": "Leave as is (https://opensource.org/license/MIT)",
+          "source": "manual",
+          "value": "https://opensource.org/license/MIT",
+          "audit_refs": [
+            "F-42"
+          ],
+          "id": "dataset.license"
+        },
+        "language": {
+          "label": "Language",
+          "rule_type": "pattern",
+          "instruction": "The language used for the descriptions in the FDP. English: http://id.loc.gov/vocabulary/iso639-1/en. Other languages: find the proper URI on https://id.loc.gov/vocabulary/iso639-1.html",
+          "source": "manual",
+          "pattern": "^http://id\\.loc\\.gov/vocabulary/iso639-1/[a-z]{2}$",
+          "example_valid": "http://id.loc.gov/vocabulary/iso639-1/en",
+          "example_invalid": "https://id.loc.gov/vocabulary/iso639-1/en.html",
+          "notes": "Manual example uses http:// and no .html suffix; audit F-12 saw .../en.html on EEPA (marked PASS in audit, would FAIL here). Needs review.",
+          "audit_refs": [
+            "F-43"
+          ],
+          "id": "dataset.language"
+        },
+        "version": {
+          "label": "Version",
+          "rule_type": "pattern",
+          "instruction": "Version of this FDP page. Format = A.B starting with 1.0. Minor change: B+1 (1.2 -> 1.3). Major change: A+1 and B=0 (1.3 -> 2.0)",
+          "source": "manual",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+          "example_valid": "1.1",
+          "example_invalid": "1",
+          "audit_refs": [
+            "F-44"
+          ],
+          "id": "dataset.version"
+        },
+        "publisher": {
+          "label": "Publisher",
+          "rule_type": "free_text",
+          "instruction": "Name (or URI) of the person or organization that is responsible for this part of the FDP.",
+          "source": "manual",
+          "notes": "Name or URI both allowed by manual.",
+          "audit_refs": [
+            "F-45"
+          ],
+          "id": "dataset.publisher"
+        },
+        "description": {
+          "label": "Description",
+          "rule_type": "free_text",
+          "instruction": "Description of this user of the application, created in agreement with that user.",
+          "source": "manual",
+          "audit_refs": [
+            "F-46"
+          ],
+          "id": "dataset.description",
+          "proposed_constraints": {
+            "source": "my_proposal",
+            "status": "proposed",
+            "needs_approval_from": "Rens",
+            "min_chars": 250,
+            "max_chars": 500,
+            "first_sentence_max_chars": 150,
+            "language_tag": "en",
+            "checks": [
+              "min_chars",
+              "max_chars",
+              "first_sentence_max_chars",
+              "language_tag"
+            ],
+            "rationale": {
+              "length": "Below 250 chars the text is barely more than a title; above 500 it becomes a wall of text (about 6 lines on the page).",
+              "first_sentence": "Platform cards cut descriptions at about 180 characters with '...', so the first sentence must be a self-contained summary under 150 characters.",
+              "no_new_field": "Keeps the manual's single Description field instead of adding dct:abstract."
+            },
+            "recommended_structure": [
+              "Sentence 1: data type, topic, region and timeframe of this user's data",
+              "Sentence 2: access level and privacy/ethical reason",
+              "Sentence 3: who to contact"
+            ],
+            "structure_note": "Recommended wording guide, not machine-checked (sentence counting is unreliable).",
+            "observed_example": {
+              "where": "EEPA dataset Daniel Tesfa",
+              "chars": 487,
+              "first_sentence_chars": 124
+            }
+          }
+        },
+        "title": {
+          "label": "Title",
+          "rule_type": "free_text",
+          "instruction": "Name of the user of this application in your context",
+          "source": "manual",
+          "notes": "Audit F-47: DT01/DT02/DT03 codes found here.",
+          "audit_refs": [
+            "F-47"
+          ],
+          "id": "dataset.title"
+        }
+      },
+      "undefined_fields": {
+        "rdf_metadata_for_machines": {
+          "label": "RDF metadata for machines",
+          "rule_type": "undefined",
+          "instruction": "Not defined in manual",
+          "audit_refs": [
+            "F-48"
+          ]
+        }
+      }
+    },
+    "distribution": {
+      "layer_no": 4,
+      "title": "Distribution Level = Data Level",
+      "description": "Each user (person/organization) using the application. All data in a dataset is homogeneous",
+      "fields": {
+        "byte_size": {
+          "label": "Byte size",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-49"
+          ],
+          "id": "distribution.byte_size"
+        },
+        "format": {
+          "label": "Format",
+          "rule_type": "fixed_value",
+          "instruction": "If a repository included for Access URL, paste: http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE",
+          "source": "manual",
+          "value": "http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE",
+          "condition": "access_url is filled",
+          "audit_refs": [
+            "F-50"
+          ],
+          "id": "distribution.format"
+        },
+        "media_type": {
+          "label": "Media Type",
+          "rule_type": "fixed_value",
+          "instruction": "If a repository included for Access URL, paste: https://www.iana.org/assignments/media-types/text/turtle",
+          "source": "manual",
+          "value": "https://www.iana.org/assignments/media-types/text/turtle",
+          "condition": "access_url is filled",
+          "audit_refs": [
+            "F-51"
+          ],
+          "id": "distribution.media_type"
+        },
+        "download_url": {
+          "label": "Download URL",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-52"
+          ],
+          "id": "distribution.download_url"
+        },
+        "access_url": {
+          "label": "Access URL",
+          "rule_type": "pattern",
+          "instruction": "If there is a connected repository give the URL of that repo without '/sparql' at the end, e.g. https://agxx.allegrograph.cloud/repositories/",
+          "source": "manual",
+          "pattern": "^https?://\\S+(?<!/sparql)$",
+          "example_valid": "https://agxx.allegrograph.cloud/repositories/",
+          "example_invalid": "https://agxx.allegrograph.cloud/repositories/x/sparql",
+          "audit_refs": [
+            "F-53"
+          ],
+          "id": "distribution.access_url"
+        },
+        "modified": {
+          "label": "Modified",
+          "rule_type": "date",
+          "instruction": "Lasted edited on date",
+          "source": "manual",
+          "audit_refs": [
+            "F-54"
+          ],
+          "id": "distribution.modified"
+        },
+        "issued": {
+          "label": "Issued",
+          "rule_type": "automatic",
+          "instruction": "Date created (automatic)",
+          "source": "manual",
+          "audit_refs": [
+            "F-55"
+          ],
+          "id": "distribution.issued"
+        },
+        "common_data_model": {
+          "label": "Common data model",
+          "rule_type": "pattern",
+          "instruction": "Link to the application CDM on GitHub or BioPortal. If this doesn't exist yet, make it the application code on GH.",
+          "source": "manual",
+          "pattern": "^https://(github\\.com|bioportal\\.bioontology\\.org)/\\S+$",
+          "audit_refs": [
+            "F-56"
+          ],
+          "id": "distribution.common_data_model"
+        },
+        "contact_point": {
+          "label": "Contact point",
+          "rule_type": "pattern",
+          "instruction": "Email address of person responsible for the data. Include mailto: to make this interactive/clickable, e.g. mailto:mailme@example.com",
+          "source": "manual",
+          "pattern": "^mailto:[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "example_valid": "mailto:mailme@example.com",
+          "example_invalid": "mailme@example.com",
+          "audit_refs": [
+            "F-57"
+          ],
+          "id": "distribution.contact_point"
+        },
+        "has_policy": {
+          "label": "Has policy",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-58"
+          ],
+          "id": "distribution.has_policy"
+        },
+        "rights": {
+          "label": "Rights",
+          "rule_type": "leave_empty",
+          "instruction": "Leave empty",
+          "source": "manual",
+          "audit_refs": [
+            "F-59"
+          ],
+          "id": "distribution.rights"
+        },
+        "license": {
+          "label": "License",
+          "rule_type": "fixed_value",
+          "instruction": "Leave as is (https://opensource.org/license/MIT)",
+          "source": "manual",
+          "value": "https://opensource.org/license/MIT",
+          "audit_refs": [
+            "F-60"
+          ],
+          "id": "distribution.license"
+        },
+        "language": {
+          "label": "Language",
+          "rule_type": "pattern",
+          "instruction": "The language used for the descriptions in the FDP. English: http://id.loc.gov/vocabulary/iso639-1/en. Other languages: find the proper URI on https://id.loc.gov/vocabulary/iso639-1.html",
+          "source": "manual",
+          "pattern": "^http://id\\.loc\\.gov/vocabulary/iso639-1/[a-z]{2}$",
+          "example_valid": "http://id.loc.gov/vocabulary/iso639-1/en",
+          "example_invalid": "https://id.loc.gov/vocabulary/iso639-1/en.html",
+          "notes": "Manual example uses http:// and no .html suffix; audit F-12 saw .../en.html on EEPA (marked PASS in audit, would FAIL here). Needs review.",
+          "audit_refs": [
+            "F-61"
+          ],
+          "id": "distribution.language"
+        },
+        "version": {
+          "label": "Version",
+          "rule_type": "pattern",
+          "instruction": "Version of this FDP page. Format = A.B starting with 1.0. Minor change: B+1 (1.2 -> 1.3). Major change: A+1 and B=0 (1.3 -> 2.0)",
+          "source": "manual",
+          "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+          "example_valid": "1.1",
+          "example_invalid": "1",
+          "audit_refs": [
+            "F-62"
+          ],
+          "id": "distribution.version"
+        },
+        "publisher": {
+          "label": "Publisher",
+          "rule_type": "free_text",
+          "instruction": "Name (or URI) of the person or organization that is responsible for this part of the FDP.",
+          "source": "manual",
+          "notes": "Name or URI both allowed by manual.",
+          "audit_refs": [
+            "F-63"
+          ],
+          "id": "distribution.publisher"
+        },
+        "description": {
+          "label": "Description",
+          "rule_type": "free_text",
+          "instruction": "Description of this dataset, what it represents and its use.",
+          "source": "manual",
+          "audit_refs": [
+            "F-64"
+          ],
+          "id": "distribution.description",
+          "proposed_constraints": {
+            "source": "my_proposal",
+            "status": "proposed",
+            "needs_approval_from": "Rens",
+            "min_chars": 250,
+            "max_chars": 500,
+            "first_sentence_max_chars": 150,
+            "language_tag": "en",
+            "checks": [
+              "min_chars",
+              "max_chars",
+              "first_sentence_max_chars",
+              "language_tag"
+            ],
+            "rationale": {
+              "length": "Below 250 chars the text is barely more than a title; above 500 it becomes a wall of text (about 6 lines on the page).",
+              "first_sentence": "Platform cards cut descriptions at about 180 characters with '...', so the first sentence must be a self-contained summary under 150 characters.",
+              "no_new_field": "Keeps the manual's single Description field instead of adding dct:abstract."
+            },
+            "recommended_structure": [
+              "Sentence 1: scope and data format (e.g. RDF triples)",
+              "Sentence 2: access mechanism and hosting platform (e.g. SPARQL endpoint on AllegroGraph)",
+              "Sentence 3: access level and license",
+              "Sentence 4: who to contact"
+            ],
+            "structure_note": "Recommended wording guide, not machine-checked (sentence counting is unreliable).",
+            "observed_example": {
+              "where": "EEPA distribution DT01",
+              "chars": 2221,
+              "first_sentence_chars": 279
+            }
+          }
+        },
+        "title": {
+          "label": "Title",
+          "rule_type": "free_text",
+          "instruction": "Name of the sub-dataset",
+          "source": "manual",
+          "audit_refs": [
+            "F-65"
+          ],
+          "id": "distribution.title"
+        }
+      }
+    }
+  },
+  "rule_sources": {
+    "manual": "stated in the instruction manual",
+    "my_proposal": "proposed in this audit; not yet approved by the manual author (Rens)"
+  }
+}
